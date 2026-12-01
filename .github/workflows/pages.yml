@@ -1,0 +1,34 @@
+# main 브랜치에 올릴 때마다 pwa/ 폴더를 깃허브 페이지에 자동 배포합니다.
+name: 안드로이드 웹앱 배포
+
+on:
+  push:
+    branches: [main]
+    paths: ["pwa/**", "shared/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 공통 파일 복사
+        run: sh scripts/sync-shared.sh
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pwa
+      - id: deployment
+        uses: actions/deploy-pages@v4

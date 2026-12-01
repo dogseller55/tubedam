@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>튜브담기</title>
+  <link rel="stylesheet" href="lib/ui.css">
+  <style>
+    body { width: 400px; min-height: 200px; max-height: 590px; }
+    header { display: flex; align-items: center; gap: 8px; padding: 12px 12px 0; }
+    header img { width: 22px; height: 22px; }
+    header h1 { font-size: 15px; margin: 0; flex: 1; }
+    header .count { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icons/48.png" alt="">
+    <h1>튜브담기</h1>
+    <span class="count"></span>
+  </header>
+  <main id="app"></main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
